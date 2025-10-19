@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Kinder Web</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+  <script src="assets/env.js"></script>
+  <script>
+    (function(){
+      function setHeaderH(){
+        var h = document.getElementById('app-header');
+        if (!h) return;
+        var rect = h.getBoundingClientRect();
+        document.body.style.setProperty('--header-h', (rect.height + 12) + 'px');
+      }
+      window.addEventListener('load', setHeaderH);
+      window.addEventListener('resize', setHeaderH);
+      new MutationObserver(setHeaderH).observe(document.body, { childList:true, subtree:true });
+    })();
+  </script>
+  <app-root></app-root>
+</body>
+</html>
